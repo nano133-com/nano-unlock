@@ -433,11 +433,33 @@
 	font-weight: 700;
 }
 
+/* Why a checkout failed, under the Unlock key: a tile with the red edge all round and a "!" mark at its left. The
+   mark is CSS and is not read aloud. The line holds plain text only: it is a grid. */
 .nano-unlock .nano-unlock__error {
-	margin: 0 0 14px;
-	padding-left: 10px;
-	border-left: 3px solid #b32d2e;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 10px 12px;
+	border: 1px solid #b32d2e;
+	border-radius: 8px;
 	font-weight: 600;
+}
+
+.nano-unlock .nano-unlock__error::before {
+	content: "!";
+	content: "!" / "";
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #b32d2e;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
 }
 
 .nano-unlock .nano-unlock__sr {
@@ -458,9 +480,16 @@
 	margin: 0.5em 0 0;
 }
 
+/* An unlocked part: the locked box's corners, and the accent (the paid dot's colour) as its edge all round. No
+   tint: it is the post's own text. */
 .nano-unlock.nano-unlock--paid {
-	border-left: 3px solid var(--nano-unlock-accent);
-	padding-left: 16px;
+	border: 1px solid var(--nano-unlock-accent);
+	border-radius: 14px;
+	padding: 18px;
+}
+
+.nano-unlock.nano-unlock--paid > :first-child {
+	margin-top: 0;
 }
 
 .nano-unlock.nano-unlock--preview {
