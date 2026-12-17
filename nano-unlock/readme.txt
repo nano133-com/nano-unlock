@@ -4,7 +4,7 @@ Tags: paywall, micropayments, nano, xno, pay per post
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,9 @@ The checkout's QR code is drawn in the reader's browser by a script shipped with
 A new checkout card and short, exact amounts (at most four decimals). The update adds two columns to the plugin's table. Give each site its own Nano address: two sites with one address can both unlock for one payment.
 
 == Changelog ==
+
+= 0.2.1 =
+* An unlocked paid part, and the line that says why a checkout failed, have a thin edge all round instead of a coloured bar at the left.
 
 = 0.2.0 =
 * A new checkout card: the QR code, one line ("Pay $0.05 · 0.1512 XNO"), one "Open in wallet" key and one status line. The address, the amount (each with Copy), the expiry and one sentence of help are under "Details", closed at first. In Twenty Twenty-Three, "Open in wallet" is white on teal again; the keys pass WCAG AA contrast; screen readers hear each status change once; the moving dot stops with reduced motion. Prices show their cents ($0.10, not $0.1).
